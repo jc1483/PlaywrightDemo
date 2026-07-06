@@ -4,16 +4,16 @@ import { expect } from "@playwright/test";
 test('verifies item count in cart after adding two items', async ({ homePage, cartPage }) => {
   await homePage.goto();
 
-  const adds = homePage.page.locator('a.add-to-cart');
+  const adds = homePage.addToCartAnchors();
   const first = adds.nth(0);
   const second = adds.nth(1);
 
   // Add first product (use DOM click to avoid pointer interception)
   await first.evaluate(el => (el as HTMLElement).click());
-  const modal = homePage.page.locator('#cartModal');
+  const modal = homePage.cartModal();
   await expect(modal).toBeVisible();
   // close modal to continue adding (fall back to JS click)
-  const closeBtn = modal.locator('button.close-modal');
+  const closeBtn = homePage.cartModalCloseButton();
   if (await closeBtn.count()) {
     await closeBtn.evaluate(el => (el as HTMLElement).click()).catch(() => {});
   }
@@ -22,7 +22,7 @@ test('verifies item count in cart after adding two items', async ({ homePage, ca
   await second.evaluate(el => (el as HTMLElement).click());
   await expect(modal).toBeVisible();
   // goto cart
-  await modal.locator('a[href="/view_cart"]').evaluate(el => (el as HTMLElement).click());
+  await homePage.clickViewCartFromModal();
 
   // Verify item count is at least 2
   await cartPage.page.waitForLoadState('networkidle');

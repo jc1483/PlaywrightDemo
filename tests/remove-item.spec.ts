@@ -5,17 +5,16 @@ test('removes an item from cart', async ({ homePage, cartPage }) => {
   await homePage.goto();
 
   // Capture first product name
-  const productNameLocator = homePage.page.locator('div.productinfo p').first();
+  const productNameLocator = homePage.firstProductNameLocator();
   const productName = (await productNameLocator.innerText()).trim();
 
   // Add the product to cart
-  const add = homePage.page.locator('a.add-to-cart').first();
-  await add.click();
+  await homePage.clickAddToCartAt(0);
 
   // Wait for modal and then click View Cart
-  const modal = homePage.page.locator('#cartModal');
+  const modal = homePage.cartModal();
   await expect(modal).toBeVisible();
-  await modal.locator('a[href="/view_cart"]').click();
+  await homePage.clickViewCartFromModal();
 
   // Ensure cart has the product
   // wait for either the cart table or the empty cart indicator
