@@ -19,3 +19,10 @@ steps:
     npx playwright install
     npx playwright test
   displayName: 'Execute Playwright tests'
+
+- task: PublishBuildArtifacts@1
+  condition: succeededOrFailed()
+  inputs:
+    PathtoPublish: '$(System.DefaultWorkingDirectory)/Playwright-test/test-results'
+    ArtifactName: 'TestResults'
+  displayName: 'Output Results'
