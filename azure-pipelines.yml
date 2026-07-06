@@ -10,6 +10,11 @@ pool:
   vmImage: ubuntu-latest
 
 steps:
+- checkout: self
+  persistCredentials: true  # Allows the agent to use the Azure Git token
+  clean: true
+  fetchDepth: 0
+
 - script: echo "##vso[task.setvariable variable=ENV]local"
   displayName: 'Set env variable'
 
@@ -25,3 +30,18 @@ steps:
     PathtoPublish: '$(System.DefaultWorkingDirectory)/test-results'
     ArtifactName: 'TestResults'
   displayName: 'Output Results'
+
+- script: |
+    # Configure Git identity
+    git config --global user.email "devops-sync@azure.com"
+    git config --global user.name "Azure DevOps Pipeline"
+    
+    # Format the GitHub remote URL using the secret PAT token
+    GITHUB_URL="https://$(GitHubPat)@github.com/jc1483/PlaywrightDemo.git"
+    
+    # Add GitHub as a remote mirror target
+    git remote add github-mirror $GITHUB_URL
+    
+    # Push all branches and tags to GitHub, overwriting discrepancies
+    git push --prune github-mirror "+refs/remotes/origin/*:refs/heads/*" --tags
+  displayName: 'Sync Azure Repo to GitHub'
