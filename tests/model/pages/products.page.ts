@@ -1,4 +1,4 @@
-import { Page } from "@playwright/test";
+import { Page, Locator } from "@playwright/test";
 
 export type VisibleProduct = {
   id: string;
@@ -12,9 +12,29 @@ export default class ProductsPage {
     this.page = page;
   }
 
-  // I like to add a goto method into each page I create
+  // Navigate to products list
   public async goto() {
     await this.page.goto("https://www.automationexercise.com/products");
+  }
+
+  public searchInput(): Locator {
+    return this.page.locator('#search_product');
+  }
+
+  public submitSearchButton(): Locator {
+    return this.page.locator('#submit_search');
+  }
+
+  public async search(productName: string) {
+    await this.searchInput().fill(productName);
+    await Promise.all([
+      this.page.waitForNavigation({ waitUntil: 'networkidle' }).catch(() => {}),
+      this.submitSearchButton().click().catch(() => {}),
+    ]);
+  }
+
+  public brandAnchors(): Locator {
+    return this.page.locator('.brands-name ul li a');
   }
 
   // Return visible products on the page as array of { id, name }

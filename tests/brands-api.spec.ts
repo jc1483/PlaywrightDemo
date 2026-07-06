@@ -9,7 +9,7 @@ test('brandlist API matches brands on products page and productlist', async ({ p
   const normalize = (s: string) => (s || '').replace(/\u00A0/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
 
   // Extract brands listed in the page sidebar
-  const brandAnchors = productsPage.page.locator('.brands-name ul li a');
+  const brandAnchors = productsPage.brandAnchors();
   const brandCount = await brandAnchors.count();
   const pageBrands = new Set<string>();
   for (let i = 0; i < brandCount; i++) {

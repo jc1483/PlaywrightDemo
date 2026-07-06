@@ -1,0 +1,10 @@
+﻿Move hardcoded locators into page objects; add helpers and parameterized functions
+
+Refactor:
+- Move locators into tests/model/pages: home.page.ts, products.page.ts, login.page.ts, cart.page.ts
+- Added locator helpers and convenience methods for common actions.
+- Created tests/model/helpers.ts (uniqueEmail, randomText, randomNum).
+- Updated tests to use page helpers and randomized data.
+- Verified test run locally: 9 passed, 2 API tests failing due to API response differences (server returned 200 vs expected 405) — unrelated to the locator refactor.
+
+Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>

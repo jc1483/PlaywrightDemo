@@ -20,14 +20,8 @@ test('product search: UI and search API return consistent results', async ({ pro
   const target = visible[0];
   const productName = target.name;
 
-  // Perform UI search: type into #search_product and click #submit_search
-  const searchInput = productsPage.page.locator('#search_product');
-  const submitBtn = productsPage.page.locator('#submit_search');
-  await searchInput.fill(productName);
-  await Promise.all([
-    productsPage.page.waitForNavigation({ waitUntil: 'networkidle' }).catch(() => {}),
-    submitBtn.click().catch(() => {}),
-  ]);
+  // Perform UI search using ProductsPage helper
+  await productsPage.search(productName);
 
   // Collect visible products after UI search
   const results = await productsPage.getVisibleProducts();
