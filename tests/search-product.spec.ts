@@ -48,48 +48,17 @@ test('product search: UI and search API return consistent results', async ({ pro
   let apiProducts: any[] | null = null;
   let used: any = null;
 
-  // Try GET with query param first
-  try {
-    const g = await request.get(endpoint + '?search_product=' + encodeURIComponent(productName));
-    if (g && g.ok()) {
-      const j = await g.json().catch(() => null);
-      const p = Array.isArray(j) ? j : (j && (j.products || j.data || null));
-      if (Array.isArray(p) && p.length > 0) {
-        apiProducts = p; used = { method: 'GET', param: 'search_product' };
-      }
-    }
-  } catch {}
-
-  // Try POST variants if GET didn't yield results
-  if (!apiProducts) {
-    for (const payload of candidates) {
-      // try form
-      const form = await request.post(endpoint, { form: payload, timeout: 5000 }).catch(() => null);
-      if (form && form.ok()) {
-        const j = await form.json().catch(() => null);
-        const p = Array.isArray(j) ? j : (j && (j.products || j.data || j.product || null));
-        if (Array.isArray(p) && p.length > 0) { apiProducts = p; used = { method: 'POST', type: 'form', payload }; break; }
-      }
-      // try data
-      const data = await request.post(endpoint, { data: payload, timeout: 5000 }).catch(() => null);
-      if (data && data.ok()) {
-        const j = await data.json().catch(() => null);
-        const p = Array.isArray(j) ? j : (j && (j.products || j.data || j.product || null));
-        if (Array.isArray(p) && p.length > 0) { apiProducts = p; used = { method: 'POST', type: 'data', payload }; break; }
-      }
-      // try json
-      const js = await request.post(endpoint, { data: payload, headers: { 'content-type': 'application/json' }, timeout: 5000 }).catch(() => null);
-      if (js && js.ok()) {
-        const j = await js.json().catch(() => null);
-        const p = Array.isArray(j) ? j : (j && (j.products || j.data || j.product || null));
-        if (Array.isArray(p) && p.length > 0) { apiProducts = p; used = { method: 'POST', type: 'json', payload }; break; }
-      }
-    }
+  // Use the known-working payload: form-encoded field 'search_product'
+  const formRes = await request.post(endpoint, { form: { search_product: productName }, timeout: 10000 });
+  expect(formRes && formRes.ok(), `Search API did not return 200 for productName '${productName}'`).toBeTruthy();
+  const j = await formRes.json().catch(() => null);
+  const p = Array.isArray(j) ? j : (j && (j.products || j.data || j.product || null));
+  if (!Array.isArray(p) || p.length === 0) {
+    throw new Error(`Search API at ${endpoint} did not return products for '${productName}' using form payload.`);
   }
+  apiProducts = p;
+  used = { method: 'POST', type: 'form', payload: { search_product: productName } };
 
-  if (!apiProducts) {
-    throw new Error(`Search API at ${endpoint} did not return products for '${productName}' using tried payloads.`);
-  }
 
   // Build sets from API
   const apiIds = new Set<string>();
