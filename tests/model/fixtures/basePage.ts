@@ -11,7 +11,7 @@ export const test = base.extend<{
   productsPage: async ({ page }, use) => {
     await use(new ProductsPage(page));
   },
-homePage: async ({ page }, use) => {
+  homePage: async ({ page }, use) => {
     await use(new HomePage(page));
   },
 });
