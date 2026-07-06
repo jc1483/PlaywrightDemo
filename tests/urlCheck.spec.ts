@@ -2,11 +2,11 @@ import { test } from "./model/fixtures/basePage";
 import { expect, Page } from "@playwright/test";
 
 test("basic test", async ({
+  homePage,
   productsPage,
-  addProductPage,
 }) => {
+  await homePage.goto();
+  await expect(homePage.page).toHaveURL(process.env.HOMEPAGEURL!);
   await productsPage.goto();
-  await expect(productsPage.page).toHaveURL(process.env.PRODUCTPAGEURL!);
-  await addProductPage.goto();
-  await expect(addProductPage.page).toHaveURL(process.env.ADDPRODUCTPAGEURL!);
+  await expect(productsPage.page).toHaveURL(process.env.PRODUCTSPAGEURL!);
 });

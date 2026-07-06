@@ -8,6 +8,6 @@ export default class ProductsPage {
 
   // I like to add a goto method into each page I create
   public async goto() {
-    await this.page.goto("https://commitquality.com/");
+    await this.page.goto("https://www.automationexercise.com/products");
   }  
 }

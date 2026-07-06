@@ -3,7 +3,10 @@ import dotenv from 'dotenv';
 import path from 'path';
 
 // dotenv setup
-dotenv.config({ path: ('./env/.env.' + process.env.ENV) });
+dotenv.config({
+    path: path.resolve(process.cwd(), "./env/.env." + process.env.ENV),
+});
+
 /**
  * Read environment variables from file.
  * https://github.com/motdotla/dotenv
