@@ -1,0 +1,21 @@
+# Starter pipeline
+# Start with a minimal pipeline that you can customize to build and deploy your code.
+# Add steps that build, run tests, deploy, and more:
+# https://aka.ms/yaml
+
+trigger:
+- main
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+- script: echo "##vso[task.setvariable variable=ENV]local"
+  displayName: 'Set env variable'
+
+- script: |
+    cd PlaywrightDemo
+    npm install
+    npx playwright install
+    npx playwright test
+  displayName: 'Execute Playwright tests'
