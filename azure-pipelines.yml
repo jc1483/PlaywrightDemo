@@ -9,6 +9,9 @@ trigger:
 pool:
   vmImage: ubuntu-latest
 
+variables:
+- group: GitHubVars
+
 steps:
 - checkout: self
   persistCredentials: true  # Allows the agent to use the Azure Git token
