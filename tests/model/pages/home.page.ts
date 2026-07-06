@@ -8,6 +8,6 @@ export default class HomePage {
 
   // I like to add a goto method into each page I create
   public async goto() {
-    await this.page.goto("https://www.automationexercise.com/");
+    await this.page.goto("https://www.automationexercise.com/", { waitUntil: 'domcontentloaded' });
   }  
 }
