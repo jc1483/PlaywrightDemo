@@ -23,6 +23,6 @@ steps:
 - task: PublishBuildArtifacts@1
   condition: succeededOrFailed()
   inputs:
-    PathtoPublish: '$(System.DefaultWorkingDirectory)/PlaywrightDemo/test-results'
+    PathtoPublish: '$(System.DefaultWorkingDirectory)/test-results'
     ArtifactName: 'TestResults'
   displayName: 'Output Results'
