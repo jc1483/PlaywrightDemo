@@ -38,14 +38,22 @@ steps:
 - script: |
     git config --global user.email "14284169+jc1483@users.noreply.github.com"
     git config --global user.name "jc1483"
-    
-    # Format the GitHub remote URL using the secret PAT token
+
+    # Rewrite all commit authors and committers
+    git filter-branch --env-filter '
+      export GIT_AUTHOR_NAME="jc1483"
+      export GIT_AUTHOR_EMAIL="14284169+jc1483@users.noreply.github.com"
+      export GIT_COMMITTER_NAME="jc1483"
+      export GIT_COMMITTER_EMAIL="14284169+jc1483@users.noreply.github.com"
+    ' --tag-name-filter cat -- --all
+
+    # GitHub remote
     GITHUB_URL="https://$(GitHubPat)@github.com/jc1483/PlaywrightDemo.git"
-    
-    # Add GitHub as a remote mirror target
+
+    # Add or update remote
     git remote add github-mirror $GITHUB_URL
-    
-    # Push all branches and tags to GitHub, overwriting discrepancies
-    git push --prune github-mirror "+refs/remotes/origin/*:refs/heads/*" --tags
+
+    # Force push rewritten history
+    git push --force --prune github-mirror "+refs/heads/*:refs/heads/*" --tags
   displayName: 'Sync Azure Repo to GitHub'
   condition: succeededOrFailed()
