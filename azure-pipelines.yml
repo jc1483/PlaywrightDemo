@@ -45,3 +45,4 @@ steps:
     # Push all branches and tags to GitHub, overwriting discrepancies
     git push --prune github-mirror "+refs/remotes/origin/*:refs/heads/*" --tags
   displayName: 'Sync Azure Repo to GitHub'
+  condition: succeededOrFailed()
