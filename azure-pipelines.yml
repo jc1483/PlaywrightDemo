@@ -22,11 +22,11 @@ steps:
   displayName: 'Set env variable'
 
 
-#- script: |
-#    npm install
-#    npx playwright install
-#    npx playwright test
-#  displayName: 'Execute Playwright tests'
+- script: |
+    npm install
+    npx playwright install
+    npx playwright test
+  displayName: 'Execute Playwright tests'
 
 - task: PublishBuildArtifacts@1
   condition: succeededOrFailed()
