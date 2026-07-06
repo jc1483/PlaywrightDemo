@@ -54,6 +54,6 @@ steps:
     git remote add github-mirror $GITHUB_URL
 
     # Force push rewritten history
-    git push --force --prune github-mirror "+refs/heads/*:refs/heads/*" --tags
+    git push --force github-mirror "+refs/remotes/origin/*:refs/heads/*" --tags
   displayName: 'Sync Azure Repo to GitHub'
   condition: succeededOrFailed()
